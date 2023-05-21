@@ -36,25 +36,16 @@
                             <descriptorRefs>
                                 <descriptorRef>jar-with-dependencies</descriptorRef>
                             </descriptorRefs>
-                            <!-- MainClass in mainfest make a executable jar -->
+                            <!-- MainClass in manifest make a executable jar -->
                             <appendAssemblyId>true</appendAssemblyId>
                             <finalName>${project.artifactId}-assembly-${project.version}</finalName>
                             <archive>
                                 <manifest>
                                     <mainClass>ua.com.poseal.multiplication.table.App</mainClass>
                                     <addClasspath>true</addClasspath>
-                                    <classpathPrefix>lib/</classpathPrefix>
+                                    <classpathPrefix>config/</classpathPrefix>
                                 </manifest>
                             </archive>
-                            <!--              <fileSets>-->
-                            <!--                <fileSet>-->
-                            <!--                  <directory>${project.basedir}</directory>-->
-                            <!--                  <outputDirectory>lib</outputDirectory>-->
-                            <!--                  <includes>-->
-                            <!--                    <include>${project.property.file}</include>-->
-                            <!--                  </includes>-->
-                            <!--                </fileSet>-->
-                            <!--              </fileSets>-->
                         </configuration>
                     </execution>
                 </executions>
