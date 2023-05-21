@@ -1,0 +1,59 @@
+package ua.com.poseal.multiplication.table.util;
+
+import ua.com.poseal.multiplication.table.exception.AppException;
+
+import java.math.BigDecimal;
+import java.util.Properties;
+
+import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.util.AppConstant.INCREMENT;
+
+public class Validator {
+    public void validate(String property, String type) {
+        try {
+            if (property == null) {
+                throw new AppException("Invalid property value");
+            }
+            if (type == null) type = INT;
+            switch (type) {
+                case BYTE:
+                    Byte.parseByte(property);
+                case SHORT:
+                    Short.parseShort(property);
+                case LONG:
+                    Long.parseLong(property);
+                case DOUBLE:
+                    Double.parseDouble(property);
+                case FLOAT:
+                    Float.parseFloat(property);
+                default:
+                    Integer.parseInt(property);
+            }
+        } catch (NumberFormatException e) {
+            throw new AppException("Invalid property value");
+        }
+    }
+
+    public void validateProperties(Properties properties, String type) {
+        try {
+            String min = properties.getProperty(MIN);
+            String max = properties.getProperty(MAX);
+            String increment = properties.getProperty(INCREMENT);
+
+            validate(min, type);
+            validate(max, type);
+            validate(increment, type);
+
+            // MIN > MAX
+            if (new BigDecimal(min).compareTo(new BigDecimal(max)) > 0) {
+                throw new AppException("MAX value must be more than MIN value");
+            }
+            // INCREMENT <= 0
+            if (new BigDecimal(increment).compareTo(new BigDecimal(0)) <= 0) {
+                throw new AppException("INCREMENT value must be more than 0");
+            }
+        } catch (AppException e) {
+            throw new AppException(e.getMessage());
+        }
+    }
+}
