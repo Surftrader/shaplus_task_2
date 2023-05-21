@@ -18,14 +18,19 @@ public class Validator {
             switch (type) {
                 case BYTE:
                     Byte.parseByte(property);
+                    return;
                 case SHORT:
                     Short.parseShort(property);
+                    return;
                 case LONG:
                     Long.parseLong(property);
+                    return;
                 case DOUBLE:
                     Double.parseDouble(property);
+                    return;
                 case FLOAT:
                     Float.parseFloat(property);
+                    return;
                 default:
                     Integer.parseInt(property);
             }
