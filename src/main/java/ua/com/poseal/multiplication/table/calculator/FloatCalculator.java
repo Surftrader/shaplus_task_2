@@ -10,7 +10,9 @@ public class FloatCalculator implements Calculator {
         String result;
         try {
             BigDecimal multiply = new BigDecimal(num1).multiply(new BigDecimal(num2));
-            result = String.valueOf(Float.parseFloat(String.valueOf(multiply)));
+            Float f = Float.parseFloat(String.valueOf(multiply));
+            if (f.isInfinite()) return DEFAULT_VALUE;
+            result = String.valueOf(f);
         } catch (NumberFormatException e) {
             return DEFAULT_VALUE;
         }

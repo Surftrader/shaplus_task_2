@@ -10,7 +10,9 @@ public class DoubleCalculator implements Calculator {
         String result;
         try {
             BigDecimal multiply = new BigDecimal(num1).multiply(new BigDecimal(num2));
-            result = String.valueOf(Double.parseDouble(String.valueOf(multiply)));
+            Double d = Double.parseDouble(String.valueOf(multiply));
+            if (d.isInfinite()) return DEFAULT_VALUE;
+            result = String.valueOf(d);
         } catch (NumberFormatException e) {
             return DEFAULT_VALUE;
         }
