@@ -76,7 +76,7 @@ public class App {
 
     private static Properties downloadProperties() {
         Properties properties = new Properties();
-        File file = new File(PROPERTY_FOLDER + "/" + PROPERTY_FILE);
+        File file = new File(PROPERTY_FOLDER + File.separator + PROPERTY_FILE);
         if (file.exists()) {
             downloadExternalProperties(properties, file);
         } else {
