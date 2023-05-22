@@ -6,8 +6,8 @@ public class AppConstant {
     public final static String SHORT = "short";
     public final static String INT = "int";
     public final static String LONG = "long";
-    public final static String DOUBLE = "double";
     public final static String FLOAT = "float";
+    public final static String DOUBLE = "double";
     public final static String BIG_INTEGER = "bigInteger";
     public final static String BIG_DECIMAL = "bigDecimal";
 
