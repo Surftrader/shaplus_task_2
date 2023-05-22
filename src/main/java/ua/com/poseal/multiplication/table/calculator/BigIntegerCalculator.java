@@ -19,7 +19,7 @@ public class BigIntegerCalculator implements Calculator {
         BigInteger result;
         try {
             result = new BigInteger(num1).multiply(new BigInteger(num2));
-            if (!validator.isFreeMemoryLeft()) {
+            if (validator.isNotFreeMemoryLeft()) {
                 throw new AppException("Free memory is not left");
             }
         } catch (NumberFormatException | AppException e) {

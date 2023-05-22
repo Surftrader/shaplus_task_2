@@ -6,7 +6,6 @@ import java.math.BigDecimal;
 import java.util.Properties;
 
 import static ua.com.poseal.multiplication.table.util.AppConstant.*;
-import static ua.com.poseal.multiplication.table.util.AppConstant.INCREMENT;
 
 public class Validator {
     public void validate(String property, String type) {
@@ -68,9 +67,9 @@ public class Validator {
         }
     }
 
-    public boolean isFreeMemoryLeft() {
+    public boolean isNotFreeMemoryLeft() {
         Runtime runtime = Runtime.getRuntime();
         BigDecimal freeMemory = new BigDecimal(runtime.freeMemory());
-        return freeMemory.compareTo(new BigDecimal(FREE_MEMORY_LIMIT)) > 0;
+        return freeMemory.compareTo(new BigDecimal(FREE_MEMORY_LIMIT)) < 0;
     }
 }

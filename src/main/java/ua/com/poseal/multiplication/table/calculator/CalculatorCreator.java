@@ -1,8 +1,5 @@
 package ua.com.poseal.multiplication.table.calculator;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-
 import static ua.com.poseal.multiplication.table.util.AppConstant.*;
 
 public class CalculatorCreator {

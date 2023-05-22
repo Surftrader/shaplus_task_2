@@ -19,7 +19,7 @@ public class BigDecimalCalculator implements Calculator {
         BigDecimal result;
         try {
             result = new BigDecimal(num1).multiply(new BigDecimal(num2));
-            if (!validator.isFreeMemoryLeft()) {
+            if (validator.isNotFreeMemoryLeft()) {
                 throw new AppException("Free memory is not left");
             }
         } catch (NumberFormatException | AppException e) {
