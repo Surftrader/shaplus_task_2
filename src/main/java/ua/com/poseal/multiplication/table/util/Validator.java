@@ -61,4 +61,10 @@ public class Validator {
             throw new AppException(e.getMessage());
         }
     }
+
+    public boolean isFreeMemoryLeft() {
+        Runtime runtime = Runtime.getRuntime();
+        BigDecimal freeMemory = new BigDecimal(runtime.freeMemory());
+        return freeMemory.compareTo(new BigDecimal(FREE_MEMORY_LIMIT)) > 0;
+    }
 }

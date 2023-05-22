@@ -27,13 +27,17 @@ public class App {
             String type = systemProperties.getProperty(DATA_TYPE);
 
             // Validate entered properties
-            new Validator().validateProperties(properties, type);
+            Validator validator = new Validator();
+            validator.validateProperties(properties, type);
 
             // Get calculator
             Calculator calculator = new CalculatorCreator().createCalculator(type);
 
+            // Is type BigInteger or BigDecimal
+            boolean isBigTypeValue = type.equalsIgnoreCase(BIG_INTEGER) || type.equalsIgnoreCase(BIG_DECIMAL);
+
             // Fill Example list
-            List<Example> examples = fillExampleList(properties, calculator);
+            List<Example> examples = fillExampleList(properties, calculator, validator, isBigTypeValue);
 
             // Print result
             printResult(examples);
@@ -49,7 +53,10 @@ public class App {
         }
     }
 
-    private static List<Example> fillExampleList(Properties properties, Calculator calculator) {
+    private static List<Example> fillExampleList(Properties properties,
+                                                 Calculator calculator,
+                                                 Validator validator,
+                                                 boolean isBigTypeValue) {
         List<Example> examples = new ArrayList<>();
         String min = properties.getProperty(MIN);
         String max = properties.getProperty(MAX);
@@ -66,6 +73,12 @@ public class App {
                         String.valueOf(i),
                         String.valueOf(j),
                         calculator.multiply(String.valueOf(i), String.valueOf(j))));
+
+                if (isBigTypeValue) {
+                    if (!validator.isFreeMemoryLeft()) {
+                        break;
+                    }
+                }
             }
         }
         return examples;

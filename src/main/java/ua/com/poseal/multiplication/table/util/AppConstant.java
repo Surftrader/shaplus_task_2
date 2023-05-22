@@ -8,6 +8,8 @@ public class AppConstant {
     public final static String LONG = "long";
     public final static String DOUBLE = "double";
     public final static String FLOAT = "float";
+    public final static String BIG_INTEGER = "bigInteger";
+    public final static String BIG_DECIMAL = "bigDecimal";
 
     public final static String MIN = "min";
     public final static String MAX = "max";
@@ -19,6 +21,7 @@ public class AppConstant {
     public final static String MULTIPLY = " * ";
     public final static String EQUALS = " = ";
     public final static String DEFAULT_VALUE = "*";
+    public final static long FREE_MEMORY_LIMIT = 1073741824L;
 
     private AppConstant() {
         throw new UnsupportedOperationException();
