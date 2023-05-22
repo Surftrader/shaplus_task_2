@@ -27,17 +27,13 @@ public class App {
             String type = systemProperties.getProperty(DATA_TYPE);
 
             // Validate entered properties
-            Validator validator = new Validator();
-            validator.validateProperties(properties, type);
+            new Validator().validateProperties(properties, type);
 
             // Get calculator
             Calculator calculator = new CalculatorCreator().createCalculator(type);
 
-            // Is type BigInteger or BigDecimal
-            boolean isBigTypeValue = type.equalsIgnoreCase(BIG_INTEGER) || type.equalsIgnoreCase(BIG_DECIMAL);
-
             // Fill Example list
-            List<Example> examples = fillExampleList(properties, calculator, validator, isBigTypeValue);
+            List<Example> examples = fillExampleList(properties, calculator);
 
             // Print result
             printResult(examples);
@@ -53,10 +49,7 @@ public class App {
         }
     }
 
-    private static List<Example> fillExampleList(Properties properties,
-                                                 Calculator calculator,
-                                                 Validator validator,
-                                                 boolean isBigTypeValue) {
+    private static List<Example> fillExampleList(Properties properties, Calculator calculator) {
         List<Example> examples = new ArrayList<>();
         String min = properties.getProperty(MIN);
         String max = properties.getProperty(MAX);
@@ -69,18 +62,24 @@ public class App {
                  j.compareTo(new BigDecimal(max)) < 0;
                  j = j.add(new BigDecimal(increment))) {
 
-                examples.add(new MultiplyExample(
-                        String.valueOf(i),
-                        String.valueOf(j),
-                        calculator.multiply(String.valueOf(i), String.valueOf(j))));
-
-                if (isBigTypeValue) {
-                    if (!validator.isFreeMemoryLeft()) {
-                        break;
-                    }
+                try {
+                    createExample(calculator, examples, i, j);
+                } catch (AppException e) {
+                    break;
                 }
             }
         }
         return examples;
+    }
+
+    private static void createExample(Calculator calculator, List<Example> examples, BigDecimal i, BigDecimal j) {
+        try {
+            examples.add(new MultiplyExample(
+                    String.valueOf(i),
+                    String.valueOf(j),
+                    calculator.multiply(String.valueOf(i), String.valueOf(j))));
+        } catch (AppException e) {
+            throw new AppException(e.getMessage());
+        }
     }
 }
