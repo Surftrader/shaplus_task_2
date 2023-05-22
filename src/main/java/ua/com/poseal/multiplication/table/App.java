@@ -20,21 +20,21 @@ public class App {
             // Get properties from system end file
             Loader loader = new Loader();
             Properties systemProperties = loader.getSystemProperties();
-            Properties properties = loader.getFileProperties();
+            Properties fileProperties = loader.getFileProperties();
 
             String type = systemProperties.getProperty(DATA_TYPE) == null ?
                     INT : systemProperties.getProperty(DATA_TYPE);
 
             // Validate entered properties
-            new Validator().validateProperties(properties, type);
+            new Validator().validateProperties(fileProperties, type);
 
             // Get calculator
             Calculator calculator = new CalculatorCreator().createCalculator(type);
 
             Table table = new MultiplyTable(
-                    properties.getProperty(MIN),
-                    properties.getProperty(MAX),
-                    properties.getProperty(INCREMENT),
+                    fileProperties.getProperty(MIN),
+                    fileProperties.getProperty(MAX),
+                    fileProperties.getProperty(INCREMENT),
                     calculator);
 
             table.printResult();
