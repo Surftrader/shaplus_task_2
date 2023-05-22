@@ -26,15 +26,21 @@ public class Validator {
                     Long.parseLong(property);
                     return;
                 case DOUBLE:
-                    Double.parseDouble(property);
+                    double d = Double.parseDouble(property);
+                    if (Double.isInfinite(d)) {
+                        throw new AppException("The number is infinity");
+                    }
                     return;
                 case FLOAT:
-                    Float.parseFloat(property);
+                    float f = Float.parseFloat(property);
+                    if (Float.isInfinite(f)) {
+                        throw new AppException("The number is infinity");
+                    }
                     return;
                 default:
                     Integer.parseInt(property);
             }
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException | AppException e) {
             throw new AppException("Invalid property value");
         }
     }
