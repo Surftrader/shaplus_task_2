@@ -1,5 +1,8 @@
 package ua.com.poseal.multiplication.table.calculator;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
 import static ua.com.poseal.multiplication.table.util.AppConstant.*;
 
 public class CalculatorCreator {
@@ -16,6 +19,10 @@ public class CalculatorCreator {
                 return new DoubleCalculator();
             case FLOAT:
                 return new FloatCalculator();
+            case BIG_INTEGER:
+                return new BigIntegerCalculator();
+            case BIG_DECIMAL:
+                return new BigDecimalCalculator();
             default:
                 return new IntegerCalculator();
         }
