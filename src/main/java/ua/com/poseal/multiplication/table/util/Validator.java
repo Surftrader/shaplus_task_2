@@ -3,6 +3,7 @@ package ua.com.poseal.multiplication.table.util;
 import ua.com.poseal.multiplication.table.exception.AppException;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Properties;
 
 import static ua.com.poseal.multiplication.table.util.AppConstant.*;
@@ -13,7 +14,6 @@ public class Validator {
             if (property == null) {
                 throw new AppException("Invalid property value");
             }
-            if (type == null) type = INT;
             switch (type) {
                 case BYTE:
                     Byte.parseByte(property);
@@ -36,6 +36,12 @@ public class Validator {
                         throw new AppException("The number is infinity");
                     }
                     return;
+                case BIG_INTEGER:
+                    new BigInteger(property);
+                    return;
+                case BIG_DECIMAL:
+                    new BigDecimal(property);
+                    return;
                 default:
                     Integer.parseInt(property);
             }
@@ -46,6 +52,7 @@ public class Validator {
 
     public void validateProperties(Properties properties, String type) {
         try {
+
             String min = properties.getProperty(MIN);
             String max = properties.getProperty(MAX);
             String increment = properties.getProperty(INCREMENT);
