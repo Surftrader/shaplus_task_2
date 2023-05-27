@@ -28,11 +28,20 @@ public class App {
     }
 
     private void run() {
+        logger.debug("Entered run() method");
         Properties properties = new Loader().getFileProperties();
-        String value = Optional.ofNullable(System.getProperty(DATA_TYPE)).orElse(INT);
-        properties.setProperty(DATA_TYPE, value);
+        logger.info("Get properties");
+
+        String type = Optional.ofNullable(System.getProperty(DATA_TYPE)).orElse(INT);
+        logger.info("Get {}={} from system property", DATA_TYPE, type);
+
+        properties.setProperty(DATA_TYPE, type);
+        logger.info("Set {}={} to properties", DATA_TYPE, type);
 
         Table<?> table = TableFactory.getTable(properties);
+        logger.info("Table {} was created", table.getClass());
+
         table.print();
+        logger.debug("Exited run() method");
     }
 }

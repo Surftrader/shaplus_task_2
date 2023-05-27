@@ -7,36 +7,47 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Properties;
 
+import static ua.com.poseal.multiplication.table.App.logger;
 import static ua.com.poseal.multiplication.table.util.AppConstant.PROPERTY_FILE;
 import static ua.com.poseal.multiplication.table.util.AppConstant.PROPERTY_FOLDER;
 
 public class Loader {
     public Properties getFileProperties() {
+        logger.debug("Entered getFileProperties() method");
         Properties properties = new Properties();
-        File file = new File(PROPERTY_FOLDER + File.separator + PROPERTY_FILE);
+        String path = PROPERTY_FOLDER + File.separator + PROPERTY_FILE;
+        File file = new File(path);
+        logger.info("File was created by path={}", path);
+
         if (file.exists()) {
             downloadExternalProperties(properties, file);
         } else {
             downloadInternalProperties(properties);
         }
+        logger.debug("Exited getFileProperties() method");
         return properties;
     }
 
     protected void downloadExternalProperties(Properties properties, File file) {
+        logger.debug("Entered downloadExternalProperties() method with arguments: properties={}, file={}", properties, file.getName());
         try (InputStream is = new FileInputStream(file)) {
             Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8);
             properties.load(reader);
+            logger.info("Properties were downloaded from file={}", file.getName());
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("Error loading properties from external file", e);
         }
+        logger.debug("Exited downloadExternalProperties() method");
     }
 
     protected void downloadInternalProperties(Properties properties) {
+        logger.debug("Entered downloadInternalProperties() method with argument: properties={}", properties);
         try (InputStream is = App.class.getClassLoader().getResourceAsStream(PROPERTY_FILE)) {
             Reader reader = new InputStreamReader(Objects.requireNonNull(is), StandardCharsets.UTF_8);
             properties.load(reader);
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("Error loading properties from internal file", e);
         }
+        logger.debug("Exited downloadInternalProperties() method");
     }
 }

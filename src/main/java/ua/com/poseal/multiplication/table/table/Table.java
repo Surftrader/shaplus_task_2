@@ -1,9 +1,10 @@
 package ua.com.poseal.multiplication.table.table;
 
-import ua.com.poseal.multiplication.table.App;
 import ua.com.poseal.multiplication.table.exception.AppException;
 
 import java.util.Properties;
+
+import static ua.com.poseal.multiplication.table.App.*;
 
 public abstract class Table<T extends Number & Comparable<T>> {
 
@@ -13,28 +14,34 @@ public abstract class Table<T extends Number & Comparable<T>> {
 
     public Table(Properties properties) {
         initProperties(properties);
-        isConsistent();
+        checkConsistent();
     }
 
-    protected boolean isConsistent() {
+    protected void checkConsistent() {
+        logger.debug("Entered checkConsistent() method");
         if (min.compareTo(max) > 0) {
+            logger.error("Min value is more than max value");
             throw new AppException("Min value must be less than or equal to max value");
         }
         if (isIncrementNegative()) {
+            logger.error("Increment value is less than 0");
             throw new AppException("Min value must be more than 0");
         }
-        return true;
+        logger.debug("Exited checkConsistent() method");
     }
 
     public abstract boolean isIncrementNegative();
 
     public void print() {
+        logger.debug("Entered print() method");
         for (T a = clone(min); a.compareTo(max) <= 0; a = addIncrement(a, increment)) {
             for (T b = clone(min); b.compareTo(max) <= 0; b = addIncrement(b, increment)) {
-                App.printer.info("{} * {} = {} ", a, b, multiply(a, b));
+                printer.info("{} * {} = {} ", a, b, multiply(a, b));
+                log.info("{} * {} = {} ", a, b, multiply(a, b));
             }
-            App.printer.info(" ");
+            printer.info(" ");
         }
+        logger.debug("Exited print() method");
     }
 
     public abstract void initProperties(Properties properties);

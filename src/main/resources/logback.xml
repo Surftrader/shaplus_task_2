@@ -22,11 +22,11 @@
         <appender-ref ref="STDOUT"/>
     </logger>
     <logger name="LOGGER"
-            level="DEBUG"
+            level="ERROR"
             additivity="false">
         <appender-ref ref="LOGOUT"/>
     </logger>
-    <root level="info">
+    <root level="error">
         <appender-ref ref="STDOUT"/>
         <appender-ref ref="LOGOUT"/>
         <appender-ref ref="FILE"/>
