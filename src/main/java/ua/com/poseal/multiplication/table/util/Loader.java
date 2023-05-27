@@ -1,4 +1,4 @@
-package ua.com.poseal.multiplication.table.loader;
+package ua.com.poseal.multiplication.table.util;
 
 import ua.com.poseal.multiplication.table.App;
 
@@ -22,7 +22,7 @@ public class Loader {
         return properties;
     }
 
-    public void downloadExternalProperties(Properties properties, File file) {
+    protected void downloadExternalProperties(Properties properties, File file) {
         try (InputStream is = new FileInputStream(file)) {
             Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8);
             properties.load(reader);
@@ -31,16 +31,12 @@ public class Loader {
         }
     }
 
-    public void downloadInternalProperties(Properties properties) {
+    protected void downloadInternalProperties(Properties properties) {
         try (InputStream is = App.class.getClassLoader().getResourceAsStream(PROPERTY_FILE)) {
             Reader reader = new InputStreamReader(Objects.requireNonNull(is), StandardCharsets.UTF_8);
             properties.load(reader);
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    public Properties getSystemProperties() {
-        return System.getProperties();
     }
 }
