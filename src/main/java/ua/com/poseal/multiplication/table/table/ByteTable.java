@@ -44,6 +44,6 @@ public class ByteTable extends Table<Byte> {
 
     @Override
     public Byte clone(Byte aByte) {
-        return new Byte((byte) aByte);
+        return new Byte(String.valueOf(aByte));
     }
 }

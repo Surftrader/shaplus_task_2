@@ -94,9 +94,10 @@ class DoubleTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<Double> doubleTable = new DoubleTable(properties);
         double a = 120;
         assertNotSame(a, doubleTable.clone(a));
+        assertEquals(a, doubleTable.clone(a));
     }
 }

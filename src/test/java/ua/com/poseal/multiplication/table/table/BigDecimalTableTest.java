@@ -74,9 +74,10 @@ class BigDecimalTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<BigDecimal> bigDecimalTable = new BigDecimalTable(properties);
         BigDecimal a = new BigDecimal("120");
         assertNotSame(a, bigDecimalTable.clone(a));
+        assertEquals(a, bigDecimalTable.clone(a));
     }
 }

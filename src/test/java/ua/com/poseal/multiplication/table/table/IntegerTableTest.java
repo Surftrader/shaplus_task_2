@@ -94,9 +94,10 @@ class IntegerTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<Integer> integerTable = new IntegerTable(properties);
-        int a = 120;
+        Integer a = 120;
         assertNotSame(a, integerTable.clone(a));
+        assertEquals(a, integerTable.clone(a));
     }
 }

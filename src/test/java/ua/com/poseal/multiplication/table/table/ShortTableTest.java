@@ -93,9 +93,10 @@ class ShortTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<Short> shortTable = new ShortTable(properties);
         short a = 120;
         assertNotSame(a, shortTable.clone(a));
+        assertEquals(a, shortTable.clone(a));
     }
 }

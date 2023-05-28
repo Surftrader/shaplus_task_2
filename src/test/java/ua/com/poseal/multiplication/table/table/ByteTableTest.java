@@ -94,9 +94,10 @@ class ByteTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<Byte> byteTable = new ByteTable(properties);
         byte a = 120;
         assertNotSame(a, byteTable.clone(a));
+        assertEquals(a, byteTable.clone(a));
     }
 }

@@ -74,9 +74,10 @@ class BigIntegerTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<BigInteger> bigIntegerTable = new BigIntegerTable(properties);
         BigInteger a = new BigInteger("120");
         assertNotSame(a, bigIntegerTable.clone(a));
+        assertEquals(a, bigIntegerTable.clone(a));
     }
 }

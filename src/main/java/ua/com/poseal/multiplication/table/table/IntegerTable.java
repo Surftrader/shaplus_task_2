@@ -44,6 +44,6 @@ public class IntegerTable extends Table<Integer> {
 
     @Override
     public Integer clone(Integer integer) {
-        return new Integer((int) integer);
+        return new Integer(String.valueOf(integer));
     }
 }

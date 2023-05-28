@@ -94,9 +94,10 @@ class FloatTableTest {
     }
 
     @Test
-    void whenCloneThenReturnThereAreDifferentObjects() {
+    void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
         Table<Float> floatTable = new FloatTable(properties);
         float a = 120;
         assertNotSame(a, floatTable.clone(a));
+        assertEquals(a, floatTable.clone(a));
     }
 }
