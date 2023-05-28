@@ -10,7 +10,7 @@ stages:
   - deploy
 
 cache:
-  path:
+  paths:
     - .m2/repository
     - target
 
