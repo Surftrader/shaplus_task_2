@@ -46,6 +46,6 @@ public class LongTable extends Table<Long> {
 
     @Override
     public Long clone(Long aLong) {
-        return Long.valueOf(String.valueOf(aLong));
+        return new Long(String.valueOf(aLong));
     }
 }

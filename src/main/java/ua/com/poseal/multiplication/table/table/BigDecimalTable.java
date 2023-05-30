@@ -1,6 +1,7 @@
 package ua.com.poseal.multiplication.table.table;
 
 import ua.com.poseal.multiplication.table.exception.AppException;
+import ua.com.poseal.multiplication.table.util.AppConstant;
 
 import java.math.BigDecimal;
 import java.util.Properties;
