@@ -10,13 +10,17 @@ import ua.com.poseal.multiplication.table.util.Loader;
 import java.util.Optional;
 import java.util.Properties;
 
-import static ua.com.poseal.multiplication.table.util.AppConstant.DATA_TYPE;
-import static ua.com.poseal.multiplication.table.util.AppConstant.INT;
+import static ua.com.poseal.multiplication.table.table.TableFactory.INT;
 
 public class App {
     public static final Logger logger = LoggerFactory.getLogger("LOGGER");
     public static final Logger printer = LoggerFactory.getLogger("PRINT");
     public static final Logger log = LoggerFactory.getLogger("FILE");
+
+    public static final String DATA_TYPE = "type";
+    public static final String MIN = "min";
+    public static final String MAX = "max";
+    public static final String INCREMENT = "increment";
 
     public static void main(String[] args) {
         try {

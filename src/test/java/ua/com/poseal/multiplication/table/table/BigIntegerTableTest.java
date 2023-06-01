@@ -8,7 +8,7 @@ import java.math.BigInteger;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
 
 class BigIntegerTableTest {
     private Properties properties;

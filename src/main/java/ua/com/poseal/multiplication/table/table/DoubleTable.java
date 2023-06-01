@@ -4,7 +4,8 @@ import ua.com.poseal.multiplication.table.exception.AppException;
 
 import java.util.Properties;
 
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
+
 
 public class DoubleTable extends Table<Double> {
 

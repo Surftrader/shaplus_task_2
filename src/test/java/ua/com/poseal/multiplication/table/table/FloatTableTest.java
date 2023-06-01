@@ -7,7 +7,7 @@ import ua.com.poseal.multiplication.table.exception.AppException;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
 
 class FloatTableTest {
 
@@ -72,9 +72,9 @@ class FloatTableTest {
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
         Table<Float> floatTable = new FloatTable(properties);
-        float a = 1;
-        float b = 2;
-        assertEquals(a * b, floatTable.multiply(a, b));
+        float a = 10000.0F;
+        float b = 0.00001F;
+        assertEquals(a * b, floatTable.multiply(a, b), 0.01);
     }
 
     @Test

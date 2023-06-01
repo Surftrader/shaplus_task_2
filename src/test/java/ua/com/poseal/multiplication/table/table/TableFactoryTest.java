@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
+import static ua.com.poseal.multiplication.table.table.TableFactory.*;
 
 
 class TableFactoryTest {

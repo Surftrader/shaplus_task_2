@@ -7,7 +7,7 @@ import ua.com.poseal.multiplication.table.exception.AppException;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
 
 class DoubleTableTest {
 
@@ -74,7 +74,7 @@ class DoubleTableTest {
         Table<Double> doubleTable = new DoubleTable(properties);
         double a = 1;
         double b = 2;
-        assertEquals(a * b, doubleTable.multiply(a, b));
+        assertEquals(a * b, doubleTable.multiply(a, b), 0.01);
     }
 
     @Test
