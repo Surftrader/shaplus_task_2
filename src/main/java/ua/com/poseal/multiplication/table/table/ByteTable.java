@@ -14,11 +14,11 @@ public class ByteTable extends Table<Byte> {
 
     @Override
     public Byte multiply(Byte num1, Byte num2) {
-        Integer result = num1 * num2;
-        if (result.compareTo((int) Byte.MAX_VALUE) > 0 || result.compareTo((int) Byte.MIN_VALUE) < 0) {
+        int result = num1 * num2;
+        if (result > Byte.MAX_VALUE || result < Byte.MIN_VALUE) {
             throw new AppException("Out of range");
         }
-        return Byte.parseByte(String.valueOf(result));
+        return (byte) result;
     }
 
     @Override
