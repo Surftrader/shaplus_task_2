@@ -8,10 +8,12 @@ import java.util.Objects;
 import java.util.Properties;
 
 import static ua.com.poseal.multiplication.table.App.logger;
-import static ua.com.poseal.multiplication.table.util.AppConstant.PROPERTY_FILE;
-import static ua.com.poseal.multiplication.table.util.AppConstant.PROPERTY_FOLDER;
 
 public class Loader {
+
+    public static final String PROPERTY_FILE = "application.properties";
+    public static final String PROPERTY_FOLDER = "config";
+
     public Properties getFileProperties() {
         logger.debug("Entered getFileProperties() method");
         Properties properties = new Properties();

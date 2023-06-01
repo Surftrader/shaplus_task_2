@@ -7,7 +7,7 @@ import ua.com.poseal.multiplication.table.exception.AppException;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static ua.com.poseal.multiplication.table.util.AppConstant.*;
+import static ua.com.poseal.multiplication.table.App.*;
 
 class ShortTableTest {
     private Properties properties;
