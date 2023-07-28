@@ -9,10 +9,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class ShortTable extends Table<Short> {
 
-    public ShortTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Short multiply(Short num1, Short num2) {
         int result = num1 * num2;

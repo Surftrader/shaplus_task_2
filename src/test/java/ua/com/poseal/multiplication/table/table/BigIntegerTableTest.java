@@ -23,7 +23,7 @@ class BigIntegerTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<BigInteger> bigIntegerTable = new BigIntegerTable(properties);
+        Table<BigInteger> bigIntegerTable = new BigIntegerTable();
         assertEquals(new BigInteger(properties.getProperty(MIN)), bigIntegerTable.min);
         assertEquals(new BigInteger(properties.getProperty(MAX)), bigIntegerTable.max);
         assertEquals(new BigInteger(properties.getProperty(INCREMENT)), bigIntegerTable.increment);
@@ -32,34 +32,32 @@ class BigIntegerTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new BigIntegerTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigIntegerTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new BigIntegerTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigIntegerTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new BigIntegerTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigIntegerTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new BigIntegerTable(properties),
+        assertThrows(AppException.class, BigIntegerTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new BigIntegerTable(properties),
+        assertThrows(AppException.class, BigIntegerTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<BigInteger> bigIntegerTable = new BigIntegerTable(properties);
+        Table<BigInteger> bigIntegerTable = new BigIntegerTable();
         BigInteger a = new BigInteger("1");
         BigInteger b = new BigInteger("2");
         assertEquals(a.multiply(b), bigIntegerTable.multiply(a, b));
@@ -67,7 +65,7 @@ class BigIntegerTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<BigInteger> integerTable = new BigIntegerTable(properties);
+        Table<BigInteger> integerTable = new BigIntegerTable();
         BigInteger a = new BigInteger("120");
         assertEquals(a.add(new BigInteger(properties.getProperty(INCREMENT))),
                 integerTable.addIncrement(a, integerTable.increment));
@@ -75,7 +73,7 @@ class BigIntegerTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<BigInteger> bigIntegerTable = new BigIntegerTable(properties);
+        Table<BigInteger> bigIntegerTable = new BigIntegerTable();
         BigInteger a = new BigInteger("120");
         assertNotSame(a, bigIntegerTable.clone(a));
         assertEquals(a, bigIntegerTable.clone(a));

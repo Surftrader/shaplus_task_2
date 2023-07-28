@@ -8,10 +8,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class IntegerTable extends Table<Integer> {
 
-    public IntegerTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Integer multiply(Integer num1, Integer num2) {
         long result = (long) num1 * num2;

@@ -9,10 +9,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class BigIntegerTable extends Table<BigInteger> {
 
-    public BigIntegerTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public BigInteger multiply(BigInteger num1, BigInteger num2) {
         return num1.multiply(num2);

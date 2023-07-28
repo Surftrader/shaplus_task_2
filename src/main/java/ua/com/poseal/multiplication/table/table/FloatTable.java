@@ -8,10 +8,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class FloatTable extends Table<Float> {
 
-    public FloatTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Float multiply(Float num1, Float num2) {
         float result = num1 * num2;

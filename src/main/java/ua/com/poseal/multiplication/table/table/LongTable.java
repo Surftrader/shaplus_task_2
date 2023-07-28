@@ -10,10 +10,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class LongTable extends Table<Long> {
 
-    public LongTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Long multiply(Long num1, Long num2) {
         BigInteger result = BigInteger.valueOf(num1).multiply(BigInteger.valueOf(num2));

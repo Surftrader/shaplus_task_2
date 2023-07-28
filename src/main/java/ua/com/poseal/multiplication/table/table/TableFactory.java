@@ -1,43 +1,35 @@
 package ua.com.poseal.multiplication.table.table;
 
-import java.util.Properties;
+public interface TableFactory {
+    String BYTE = "byte";
+    String SHORT = "short";
+    String INT = "int";
+    String LONG = "long";
+    String FLOAT = "float";
+    String DOUBLE = "double";
+    String BIG_INTEGER = "bigInteger";
+    String BIG_DECIMAL = "bigDecimal";
 
-import static ua.com.poseal.multiplication.table.App.DATA_TYPE;
-import static ua.com.poseal.multiplication.table.App.logger;
-
-public class TableFactory {
-    public static final String BYTE = "byte";
-    public static final String SHORT = "short";
-    public static final String INT = "int";
-    public static final String LONG = "long";
-    public static final String FLOAT = "float";
-    public static final String DOUBLE = "double";
-    public static final String BIG_INTEGER = "bigInteger";
-    public static final String BIG_DECIMAL = "bigDecimal";
-    public static Table<?> getTable(Properties properties) {
-        logger.debug("Entered to getTable() method with arguments: properties={}", properties);
-
-        String type = properties.getProperty(DATA_TYPE);
-        logger.info("Data type from properties = {}", type);
+    Table<?> createTable();
+    static TableFactory createTableByType(String type) {
         if (type == null) type = INT;
-
         switch (type) {
             case BYTE:
-                return new ByteTable(properties);
+                return new ByteTableFactory();
             case SHORT:
-                return new ShortTable(properties);
+                return new ShortTableFactory();
             case LONG:
-                return new LongTable(properties);
+                return new LongTableFactory();
             case FLOAT:
-                return new FloatTable(properties);
+                return new FloatTableFactory();
             case DOUBLE:
-                return new DoubleTable(properties);
+                return new DoubleTableFactory();
             case BIG_INTEGER:
-                return new BigIntegerTable(properties);
+                return new BigIntegerTableFactory();
             case BIG_DECIMAL:
-                return new BigDecimalTable(properties);
+                return new BigDecimalTableFactory();
             default:
-                return new IntegerTable(properties);
+                return new IntegerTableFactory();
         }
     }
 }

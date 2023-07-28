@@ -23,7 +23,7 @@ class DoubleTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<Double> doubleTable = new DoubleTable(properties);
+        Table<Double> doubleTable = new DoubleTable();
         assertEquals(Double.parseDouble(properties.getProperty(MIN)), doubleTable.min);
         assertEquals(Double.parseDouble(properties.getProperty(MAX)), doubleTable.max);
         assertEquals(Double.parseDouble(properties.getProperty(INCREMENT)), doubleTable.increment);
@@ -32,46 +32,44 @@ class DoubleTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new DoubleTable(properties), "Invalid properties");
+        assertThrows(AppException.class, DoubleTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new DoubleTable(properties), "Invalid properties");
+        assertThrows(AppException.class, DoubleTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new DoubleTable(properties), "Invalid properties");
+        assertThrows(AppException.class, DoubleTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new DoubleTable(properties),
+        assertThrows(AppException.class, DoubleTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new DoubleTable(properties),
+        assertThrows(AppException.class, DoubleTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenMaxMoreThenMaxByteValueThenThrowException() {
         properties.setProperty(MAX, String.valueOf(Double.POSITIVE_INFINITY));
-        assertThrows(AppException.class, () -> new DoubleTable(properties), "Invalid properties");
+        assertThrows(AppException.class, DoubleTable::new, "Invalid properties");
     }
 
     @Test
     void whenMinLessThenMinByteValueThenThrowException() {
         properties.setProperty(MIN, String.valueOf(Double.NEGATIVE_INFINITY));
-        assertThrows(AppException.class, () -> new DoubleTable(properties), "Invalid properties");
+        assertThrows(AppException.class, DoubleTable::new, "Invalid properties");
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<Double> doubleTable = new DoubleTable(properties);
+        Table<Double> doubleTable = new DoubleTable();
         double a = 1;
         double b = 2;
         assertEquals(a * b, doubleTable.multiply(a, b), 0.01);
@@ -79,7 +77,7 @@ class DoubleTableTest {
 
     @Test
     void whenResultOfMultiplicationIsOutOfRangeThenThrowException() {
-        Table<Double> doubleTable = new DoubleTable(properties);
+        Table<Double> doubleTable = new DoubleTable();
         assertThrows(AppException.class,
                 () -> doubleTable.multiply(Double.MAX_VALUE, Double.MAX_VALUE),
                 "Out of range");
@@ -87,7 +85,7 @@ class DoubleTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<Double> doubleTable = new DoubleTable(properties);
+        Table<Double> doubleTable = new DoubleTable();
         double a = 120;
         assertEquals(a + Double.parseDouble(properties.getProperty(INCREMENT)),
                 doubleTable.addIncrement(a, doubleTable.increment));
@@ -95,7 +93,7 @@ class DoubleTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<Double> doubleTable = new DoubleTable(properties);
+        Table<Double> doubleTable = new DoubleTable();
         double a = 120;
         assertNotSame(a, doubleTable.clone(a));
         assertEquals(a, doubleTable.clone(a));

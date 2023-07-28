@@ -23,7 +23,7 @@ class BigDecimalTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<BigDecimal> bigDecimalTable = new BigDecimalTable(properties);
+        Table<BigDecimal> bigDecimalTable = new BigDecimalTable();
         assertEquals(new BigDecimal(properties.getProperty(MIN)), bigDecimalTable.min);
         assertEquals(new BigDecimal(properties.getProperty(MAX)), bigDecimalTable.max);
         assertEquals(new BigDecimal(properties.getProperty(INCREMENT)), bigDecimalTable.increment);
@@ -32,34 +32,32 @@ class BigDecimalTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new BigDecimalTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigDecimalTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new BigDecimalTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigDecimalTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new BigDecimalTable(properties), "Invalid properties");
+        assertThrows(AppException.class, BigDecimalTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new BigDecimalTable(properties),
+        assertThrows(AppException.class, BigDecimalTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new BigDecimalTable(properties),
+        assertThrows(AppException.class, BigDecimalTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<BigDecimal> bigDecimalTable = new BigDecimalTable(properties);
+        Table<BigDecimal> bigDecimalTable = new BigDecimalTable();
         BigDecimal a = new BigDecimal("1");
         BigDecimal b = new BigDecimal("2");
         assertEquals(a.multiply(b), bigDecimalTable.multiply(a, b));
@@ -67,7 +65,7 @@ class BigDecimalTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<BigDecimal> bigDecimalTable = new BigDecimalTable(properties);
+        Table<BigDecimal> bigDecimalTable = new BigDecimalTable();
         BigDecimal a = new BigDecimal("120");
         assertEquals(a.add(new BigDecimal(properties.getProperty(INCREMENT))),
                 bigDecimalTable.addIncrement(a, bigDecimalTable.increment));
@@ -75,7 +73,7 @@ class BigDecimalTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<BigDecimal> bigDecimalTable = new BigDecimalTable(properties);
+        Table<BigDecimal> bigDecimalTable = new BigDecimalTable();
         BigDecimal a = new BigDecimal("120");
         assertNotSame(a, bigDecimalTable.clone(a));
         assertEquals(a, bigDecimalTable.clone(a));

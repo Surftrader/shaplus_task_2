@@ -42,10 +42,13 @@ public class App {
         properties.setProperty(DATA_TYPE, type);
         logger.info("Set {}={} to properties", DATA_TYPE, type);
 
-        Table<?> table = TableFactory.getTable(properties);
+        TableFactory tableFactory = TableFactory.createTableByType(type);
+        logger.info("TableFactory {} was created by the type {}", tableFactory.getClass(), type);
+        Table<?> table = tableFactory.createTable();
         logger.info("Table {} was created", table.getClass());
-
+        table.validate(properties);
         table.print();
+
         logger.debug("Exited run() method");
     }
 }

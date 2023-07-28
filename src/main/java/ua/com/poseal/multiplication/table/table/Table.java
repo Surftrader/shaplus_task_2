@@ -12,11 +12,6 @@ public abstract class Table<T extends Number & Comparable<T>> {
     T max;
     T increment;
 
-    protected Table(Properties properties) {
-        initProperties(properties);
-        checkConsistent();
-    }
-
     protected void checkConsistent() {
         logger.debug("Entered checkConsistent() method");
         if (min.compareTo(max) > 0) {
@@ -44,6 +39,10 @@ public abstract class Table<T extends Number & Comparable<T>> {
         logger.debug("Exited print() method");
     }
 
+    public void validate(Properties properties) {
+        initProperties(properties);
+        checkConsistent();
+    }
     public abstract void initProperties(Properties properties);
 
     public abstract T multiply(T t1, T t2);

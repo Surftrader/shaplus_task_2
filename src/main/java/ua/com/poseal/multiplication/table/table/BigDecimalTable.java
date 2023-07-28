@@ -9,10 +9,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class BigDecimalTable extends Table<BigDecimal> {
 
-    public BigDecimalTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public BigDecimal multiply(BigDecimal num1, BigDecimal num2) {
         return num1.multiply(num2);

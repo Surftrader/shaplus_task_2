@@ -23,7 +23,7 @@ class FloatTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<Float> floatTable = new FloatTable(properties);
+        Table<Float> floatTable = new FloatTable();
         assertEquals(Float.parseFloat(properties.getProperty(MIN)), floatTable.min);
         assertEquals(Float.parseFloat(properties.getProperty(MAX)), floatTable.max);
         assertEquals(Float.parseFloat(properties.getProperty(INCREMENT)), floatTable.increment);
@@ -32,46 +32,44 @@ class FloatTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new FloatTable(properties), "Invalid properties");
+        assertThrows(AppException.class, FloatTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new FloatTable(properties), "Invalid properties");
+        assertThrows(AppException.class, FloatTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new FloatTable(properties), "Invalid properties");
+        assertThrows(AppException.class, FloatTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new FloatTable(properties),
+        assertThrows(AppException.class, FloatTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new FloatTable(properties),
+        assertThrows(AppException.class, FloatTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenMaxMoreThenMaxByteValueThenThrowException() {
         properties.setProperty(MAX, String.valueOf(Float.POSITIVE_INFINITY));
-        assertThrows(AppException.class, () -> new FloatTable(properties), "Invalid properties");
+        assertThrows(AppException.class, FloatTable::new, "Invalid properties");
     }
 
     @Test
     void whenMinLessThenMinByteValueThenThrowException() {
         properties.setProperty(MIN, String.valueOf(Float.NEGATIVE_INFINITY));
-        assertThrows(AppException.class, () -> new FloatTable(properties), "Invalid properties");
+        assertThrows(AppException.class, FloatTable::new, "Invalid properties");
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<Float> floatTable = new FloatTable(properties);
+        Table<Float> floatTable = new FloatTable();
         float a = 10000.0F;
         float b = 0.00001F;
         assertEquals(a * b, floatTable.multiply(a, b), 0.01);
@@ -79,7 +77,7 @@ class FloatTableTest {
 
     @Test
     void whenResultOfMultiplicationIsOutOfRangeThenThrowException() {
-        Table<Float> floatTable = new FloatTable(properties);
+        Table<Float> floatTable = new FloatTable();
         assertThrows(AppException.class,
                 () -> floatTable.multiply(Float.MAX_VALUE, Float.MAX_VALUE),
                 "Out of range");
@@ -87,7 +85,7 @@ class FloatTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<Float> floatTable = new FloatTable(properties);
+        Table<Float> floatTable = new FloatTable();
         float a = 120;
         assertEquals(a + Float.parseFloat(properties.getProperty(INCREMENT)),
                 floatTable.addIncrement(a, floatTable.increment));
@@ -95,7 +93,7 @@ class FloatTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<Float> floatTable = new FloatTable(properties);
+        Table<Float> floatTable = new FloatTable();
         float a = 120;
         assertNotSame(a, floatTable.clone(a));
         assertEquals(a, floatTable.clone(a));

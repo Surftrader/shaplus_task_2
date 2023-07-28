@@ -23,7 +23,7 @@ class ByteTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<Byte> byteTable = new ByteTable(properties);
+        Table<Byte> byteTable = new ByteTable();
         assertEquals(Byte.parseByte(properties.getProperty(MIN)), byteTable.min);
         assertEquals(Byte.parseByte(properties.getProperty(MAX)), byteTable.max);
         assertEquals(Byte.parseByte(properties.getProperty(INCREMENT)), byteTable.increment);
@@ -32,46 +32,44 @@ class ByteTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new ByteTable(properties), "Invalid properties");
+        assertThrows(AppException.class, ByteTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new ByteTable(properties), "Invalid properties");
+        assertThrows(AppException.class, ByteTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new ByteTable(properties), "Invalid properties");
+        assertThrows(AppException.class, ByteTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new ByteTable(properties),
+        assertThrows(AppException.class,  ByteTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new ByteTable(properties),
+        assertThrows(AppException.class,  ByteTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenMaxMoreThenMaxByteValueThenThrowException() {
         properties.setProperty(MAX, String.valueOf(Byte.MAX_VALUE + 1));
-        assertThrows(AppException.class, () -> new ByteTable(properties));
+        assertThrows(AppException.class,  ByteTable::new);
     }
 
     @Test
     void whenMinLessThenMinByteValueThenThrowException() {
         properties.setProperty(MIN, String.valueOf(Byte.MIN_VALUE - 1));
-        assertThrows(AppException.class, () -> new ByteTable(properties));
+        assertThrows(AppException.class,  ByteTable::new);
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<Byte> byteTable = new ByteTable(properties);
+        Table<Byte> byteTable = new ByteTable();
         byte a = 1;
         byte b = 2;
         assertEquals((byte) (a * b), byteTable.multiply(a, b));
@@ -79,7 +77,7 @@ class ByteTableTest {
 
     @Test
     void whenResultOfMultiplicationIsOutOfRangeThenThrowException() {
-        Table<Byte> byteTable = new ByteTable(properties);
+        Table<Byte> byteTable = new ByteTable();
         assertThrows(AppException.class,
                 () -> byteTable.multiply(Byte.MAX_VALUE, Byte.MAX_VALUE),
                 "Out of range");
@@ -87,7 +85,7 @@ class ByteTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<Byte> byteTable = new ByteTable(properties);
+        Table<Byte> byteTable = new ByteTable();
         byte a = 120;
         assertEquals((byte) (a + Byte.parseByte(properties.getProperty(INCREMENT))),
                 byteTable.addIncrement(a, byteTable.increment));
@@ -95,7 +93,7 @@ class ByteTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<Byte> byteTable = new ByteTable(properties);
+        Table<Byte> byteTable = new ByteTable();
         byte a = 120;
         assertNotSame(a, byteTable.clone(a));
         assertEquals(a, byteTable.clone(a));

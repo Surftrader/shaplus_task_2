@@ -9,10 +9,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class DoubleTable extends Table<Double> {
 
-    public DoubleTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Double multiply(Double num1, Double num2) {
         double result = num1 * num2;

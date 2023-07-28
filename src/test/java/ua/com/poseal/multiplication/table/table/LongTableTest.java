@@ -22,7 +22,7 @@ class LongTableTest {
 
     @Test
     void whenConstructorValidThenTestPasses() {
-        Table<Long> longTable = new LongTable(properties);
+        Table<Long> longTable = new LongTable();
         assertEquals(Long.parseLong(properties.getProperty(MIN)), longTable.min);
         assertEquals(Long.parseLong(properties.getProperty(MAX)), longTable.max);
         assertEquals(Long.parseLong(properties.getProperty(INCREMENT)), longTable.increment);
@@ -31,46 +31,44 @@ class LongTableTest {
     @Test
     void whenConstructorNotValidThenThrowException() {
         properties.setProperty(MIN, "A");
-        assertThrows(AppException.class, () -> new LongTable(properties), "Invalid properties");
+        assertThrows(AppException.class, LongTable::new, "Invalid properties");
 
         properties.setProperty(MAX, "B");
-        assertThrows(AppException.class, () -> new LongTable(properties), "Invalid properties");
+        assertThrows(AppException.class, LongTable::new, "Invalid properties");
 
         properties.setProperty(INCREMENT, "C");
-        assertThrows(AppException.class, () -> new LongTable(properties), "Invalid properties");
+        assertThrows(AppException.class, LongTable::new, "Invalid properties");
     }
 
     @Test
     void whenIncrementLessZeroThenThrowException() {
         properties.setProperty(INCREMENT, "-1");
-        assertThrows(AppException.class,
-                () -> new LongTable(properties),
+        assertThrows(AppException.class, LongTable::new,
                 "Min value must be more than 0");
     }
 
     @Test
     void whenMinMoreMaxThenThrowException() {
         properties.setProperty(MIN, "10");
-        assertThrows(AppException.class,
-                () -> new LongTable(properties),
+        assertThrows(AppException.class, LongTable::new,
                 "Min value must be less than or equal to max value");
     }
 
     @Test
     void whenMaxMoreThenMaxByteValueThenThrowException() {
         properties.setProperty(MAX, String.valueOf(Long.MAX_VALUE + 1));
-        assertThrows(AppException.class, () -> new LongTable(properties));
+        assertThrows(AppException.class,  LongTable::new);
     }
 
     @Test
     void whenMinLessThenMinByteValueThenThrowException() {
         properties.setProperty(MIN, String.valueOf(Long.MIN_VALUE - 1));
-        assertThrows(AppException.class, () -> new LongTable(properties));
+        assertThrows(AppException.class, LongTable::new);
     }
 
     @Test
     void whenResultOfMultiplicationIsNotOutOfRangeThenReturnResult() {
-        Table<Long> longTable = new LongTable(properties);
+        Table<Long> longTable = new LongTable();
         long a = 1;
         long b = 2;
         assertEquals(a * b, longTable.multiply(a, b));
@@ -78,7 +76,7 @@ class LongTableTest {
 
     @Test
     void whenResultOfMultiplicationIsOutOfRangeThenThrowException() {
-        Table<Long> longTable = new LongTable(properties);
+        Table<Long> longTable = new LongTable();
         assertThrows(AppException.class,
                 () -> longTable.multiply(Long.MAX_VALUE, Long.MAX_VALUE),
                 "Out of range");
@@ -86,7 +84,7 @@ class LongTableTest {
 
     @Test
     void whenAddIncrementThenNumberIsIncremented() {
-        Table<Long> longTable = new LongTable(properties);
+        Table<Long> longTable = new LongTable();
         long a = 120;
         assertEquals(a + Long.parseLong(properties.getProperty(INCREMENT)),
                 longTable.addIncrement(a, longTable.increment));
@@ -94,7 +92,7 @@ class LongTableTest {
 
     @Test
     void whenCloneThenReturnThereAreDifferentObjectsWithTheSameValue() {
-        Table<Long> longTable = new LongTable(properties);
+        Table<Long> longTable = new LongTable();
         long a = 120;
         assertNotSame(a, longTable.clone(a));
         assertEquals(a, longTable.clone(a));

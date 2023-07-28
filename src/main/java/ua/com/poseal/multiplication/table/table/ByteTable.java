@@ -9,10 +9,6 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public class ByteTable extends Table<Byte> {
 
-    public ByteTable(Properties properties) {
-        super(properties);
-    }
-
     @Override
     public Byte multiply(Byte num1, Byte num2) {
         int result = num1 * num2;
