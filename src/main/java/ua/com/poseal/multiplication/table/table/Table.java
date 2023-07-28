@@ -8,11 +8,11 @@ import static ua.com.poseal.multiplication.table.App.*;
 
 public abstract class Table<T extends Number & Comparable<T>> {
 
-    public T min;
-    public T max;
-    public T increment;
+    T min;
+    T max;
+    T increment;
 
-    public Table(Properties properties) {
+    protected Table(Properties properties) {
         initProperties(properties);
         checkConsistent();
     }
