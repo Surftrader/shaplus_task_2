@@ -4,13 +4,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ua.com.poseal.multiplication.table.exception.AppException;
 import ua.com.poseal.multiplication.table.table.Table;
-import ua.com.poseal.multiplication.table.table.TableFactory;
+import ua.com.poseal.multiplication.table.factory.TableFactory;
 import ua.com.poseal.multiplication.table.util.Loader;
 
 import java.util.Optional;
 import java.util.Properties;
 
-import static ua.com.poseal.multiplication.table.table.TableFactory.INT;
+import static ua.com.poseal.multiplication.table.factory.TableFactory.INT;
 
 public class App {
     public static final Logger logger = LoggerFactory.getLogger("LOGGER");

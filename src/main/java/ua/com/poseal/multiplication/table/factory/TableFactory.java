@@ -1,4 +1,6 @@
-package ua.com.poseal.multiplication.table.table;
+package ua.com.poseal.multiplication.table.factory;
+
+import ua.com.poseal.multiplication.table.table.Table;
 
 public interface TableFactory {
     String BYTE = "byte";
